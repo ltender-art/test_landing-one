@@ -121,12 +121,13 @@ body{
   font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   font-size:16.5px;line-height:1.72;letter-spacing:-0.01em;
   -webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:break-word;
 }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-0.025em}
 p{margin:0}
-ul{margin:0;padding:0;list-style:none}
+ul,ol{margin:0;padding:0;list-style:none}
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 22px}
 .skip{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:10px 14px;z-index:200}
 .skip:focus{left:12px;top:12px}
@@ -223,8 +224,8 @@ ul{margin:0;padding:0;list-style:none}
 .hero-facts strong{color:#fff;font-weight:600;font-size:.9rem}
 
 .hero-card{
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
+  border:1px solid rgba(200,160,74,.30);
   border-radius:20px;padding:30px 28px;
   backdrop-filter:blur(6px);
   box-shadow:0 30px 60px -40px rgba(0,0,0,.9);
@@ -262,7 +263,16 @@ section{scroll-margin-top:84px}
 .section-head--center .section-label::after{content:"";width:22px;height:1.5px;background:var(--gold)}
 
 /* ---------- 5대 전문 분야 ---------- */
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:44px}
+.fields{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:44px}
+.fields .field{grid-column:span 2}
+.fields .field:nth-child(4),.fields .field:nth-child(5){grid-column:span 3}
+@media (max-width:980px){
+  .fields{grid-template-columns:1fr 1fr}
+  .fields .field,.fields .field:nth-child(4),.fields .field:nth-child(5){grid-column:span 1}
+}
+@media (max-width:620px){
+  .fields{grid-template-columns:1fr}
+}
 .field{
   position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
   padding:30px 28px 26px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
@@ -281,6 +291,11 @@ section{scroll-margin-top:84px}
   font-size:.76rem;color:#42536a;background:#f1f3f7;border:1px solid #e7eaf0;
   padding:4px 10px;border-radius:999px;font-weight:600;
 }
+.area-note{
+  margin-top:26px;padding:16px 20px;border-left:3px solid var(--gold);
+  background:#faf7f0;border-radius:0 10px 10px 0;font-size:.9rem;color:#4a5a6c;
+}
+.area-note strong{color:var(--navy-800)}
 
 /* ---------- 추천 매물 ---------- */
 .listing{
@@ -292,8 +307,8 @@ section{scroll-margin-top:84px}
   padding:clamp(26px,4vw,40px);position:relative;
 }
 .listing-top::after{
-  content:"";position:absolute;inset:auto -40px -70px auto;width:240px;height:240px;border-radius:50%;
-  background:radial-gradient(circle,rgba(200,160,74,.30),transparent 70%);
+  content:"";position:absolute;inset:-90px -60px auto auto;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,160,74,.20),transparent 68%);
 }
 .listing-badges{display:flex;flex-wrap:wrap;gap:8px}
 .badge{
@@ -329,8 +344,8 @@ section{scroll-margin-top:84px}
   border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 50px -34px rgba(10,26,47,.9);
 }
 .briefing-card h3{font-size:1.1rem;font-weight:800;color:var(--gold-soft);letter-spacing:.02em}
-.briefing-card ol{counter-reset:step;margin-top:18px;display:grid;gap:14px}
-.briefing-card li{counter-increment:step;display:flex;gap:12px;font-size:.93rem;color:rgba(255,255,255,.86);line-height:1.6}
+.briefing-card ol{counter-reset:step;margin-top:18px;display:grid;gap:14px;list-style:none;padding:0}
+.briefing-card li{counter-increment:step;display:flex;gap:12px;font-size:.93rem;color:rgba(255,255,255,.86);line-height:1.6;list-style:none}
 .briefing-card li::before{
   content:counter(step);flex:0 0 24px;width:24px;height:24px;border-radius:50%;
   display:grid;place-items:center;font-size:.76rem;font-weight:800;
@@ -339,9 +354,9 @@ section{scroll-margin-top:84px}
 .briefing-card .btn{margin-top:24px;width:100%}
 
 /* ---------- 진행 절차 ---------- */
-.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px;margin-top:44px;counter-reset:p}
+.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px;margin-top:44px;counter-reset:p;list-style:none;padding:0}
 .process li{
-  counter-increment:p;position:relative;background:#fff;border:1px solid var(--line);
+  counter-increment:p;position:relative;list-style:none;background:#fff;border:1px solid var(--line);
   border-radius:var(--radius);padding:28px 24px 24px;
 }
 .process li::before{
@@ -572,6 +587,11 @@ section{scroll-margin-top:84px}
           <ul class="field-tags"><li>이축권 매매</li><li>권리 정산</li><li>GB 행위제한</li></ul>
         </li>
       </ul>
+
+      <p class="area-note">
+        <strong>주요 활동 권역</strong> — 고양시 덕양구 향동동 · 덕은동 · 성사동 · 창릉동,
+        인접한 파주 · 김포 · 화전 · 고촌 일대까지 현장 확인 후 상담해 드립니다.
+      </p>
     </div>
   </section>
 
@@ -581,8 +601,8 @@ section{scroll-margin-top:84px}
       <div class="section-head">
         <p class="section-label">대표 추천 매물</p>
         <h2 class="section-title">
-          성사동 50-3 · 호국로 360 — 450평 단독 통건물 임대
-          <small>창릉신도시 생활권, 성사동 식당거리에 위치한 단독 건물입니다. 전체를 한 사업자가 단독으로 사용할 수 있습니다.</small>
+          성사동 50-3 · 호국로 360
+          <small>약 450평 단독 통건물 임대 — 창릉신도시 생활권, 성사동 식당거리에 위치한 단독 건물입니다. 전체를 한 사업자가 단독으로 사용할 수 있습니다.</small>
         </h2>
       </div>
 
