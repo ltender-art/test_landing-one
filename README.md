@@ -1,30 +1,49 @@
 # 향동원부동산중개 — 공식 홈페이지
 
-고양시 덕양구 향동·덕은·창릉 권역 공인중개사 사무소 **향동원부동산중개**의 공식 홈페이지입니다.
+고양시 덕양구 향동동에서 운영하는 공인중개사 사무소 **향동원부동산중개**의 공식 홈페이지입니다.
+Apple Store KR(`apple.com/kr/store`) 스타일의 밝은 톤(`#f5f5f7` 배경 · 흰 카드 · `#0071e3` 포인트)으로 구성했습니다.
 GitHub Pages로 배포되며, 빌드 과정 없이 `index.html` 한 파일로 동작합니다.
 
 - 배포 주소: https://ltender-art.github.io/test_landing-one/
 - 매물 브리핑 시스템: https://ltender-art.github.io/bdmmj-brief/
+- 네이버 블로그: https://blog.naver.com/ltender
 
 ## 파일 구성
 
 | 파일 | 역할 |
 | --- | --- |
 | `index.html` | 홈페이지 본문 (HTML + CSS + 구조화 데이터 포함) |
+| `assets/` | 매물·프로필 이미지 (아래 표 참고) |
 | `robots.txt` | 검색·AI 크롤러 허용 및 사이트맵 위치 안내 |
 | `sitemap.xml` | 사이트맵 |
 | `og.png` | 카카오톡·문자 공유 시 미리보기 이미지 (1200×630) |
 | `favicon.svg`, `apple-touch-icon.png` | 파비콘, 홈 화면 아이콘 |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 그대로 배포 |
 
+### assets 이미지
+
+| 파일 | 성격 |
+| --- | --- |
+| `seongsa-exterior.jpg` / `seongsa-parking.jpg` / `seongsa-deck.jpg` | **성사동 매물 실제 사진** (블로그 이미지에서 글자·주소 표기를 제외한 사진 영역만 잘라 사용) |
+| `card-conversion.jpg`, `card-factory.jpg`, `card-factopia.jpg` | **임시 이미지** — 페이지에 `※ 임시 이미지 (실제 사진 교체 예정)` 캡션이 붙어 있음 |
+| `profile-kim.jpg` | **임시 프로필 이미지** — 실제 사진으로 교체 필요 |
+
+> 임시 이미지 원본(PNG)은 저장소 밖 `promo/홈페이지-임시이미지-원본/`에 있습니다.
+
 ## 수정할 때 손대는 곳
 
-`index.html` 안에서 아래 항목만 바꾸면 됩니다.
-
-1. **매물 바꾸기** — `<!-- ===================== 추천 매물 =====================` 아래 `listing` 블록
-   (제목, 보증금·월세, 면적, 네이버 매물번호, 링크 3곳)
+1. **매물 바꾸기** — `<!-- 카드 1 -->` ~ `<!-- 카드 4 -->` 블록 (`card-title`, `card-price`, `card-specs`, 블로그 링크)
 2. **전화번호** — `010-6490-6053`, `02-3158-3303` 문자열 전체 바꾸기
-3. **5대 전문 분야** — `fields` 목록의 각 `li` 항목
+3. **브리핑 글** — `#briefing` 섹션의 `post` 항목 (제목·날짜·요약·블로그 주소)
+4. **실제 사진 교체** — `assets/`에 같은 파일명으로 덮어쓰면 캡션을 지울 수 있습니다.
+   임시 이미지를 실제 사진으로 바꿀 때는 `media-note` 문단과 `sp-note` 문단을 삭제하세요.
+
+## 표기 원칙 (꼭 지킬 것)
+
+- 매물의 **상세 지번·도로명 주소와 네이버 매물번호는 표기하지 않습니다.** 성사동 매물은 `고양시 덕양구 성사동`까지만 씁니다.
+  (사무소 주소 `경기도 고양시 덕양구 꽃마을로 68 로데오프라자 107호 (향동동 522)`만 전체 표기)
+- 확인되지 않은 거래 건수·후기·수치는 넣지 않습니다.
+- 실제 사진이 아닌 이미지에는 `※ 임시 이미지 (실제 사진 교체 예정)` 캡션을 유지합니다.
 
 ## 법정 표시 사항 (공인중개사법 제18조의2)
 
@@ -33,15 +52,13 @@ GitHub Pages로 배포되며, 빌드 과정 없이 `index.html` 한 파일로 �
 - 상호: 향동원부동산중개
 - 대표자: 김성운
 - 중개사무소 개설등록번호: 제41281-2025-00106호
-- 소재지: 경기도 고양시 덕양구 향동동 522 로데오프라자 107호
+- 소재지: 경기도 고양시 덕양구 꽃마을로 68 로데오프라자 107호 (향동동 522)
 - 연락처: 010-6490-6053 / 02-3158-3303
 
 ## 배포 방법
 
-GitHub Pages 배포 소스는 현재 **`gh-pages` 브랜치**로 설정되어 있습니다.
-(저장소 Settings → Pages에서 확인할 수 있습니다.)
-
-그래서 수정한 내용은 `main`과 `gh-pages` **두 곳에 모두** 올려야 사이트에 반영됩니다.
+GitHub Pages 배포 소스는 **`gh-pages` 브랜치**로 설정되어 있습니다.
+수정한 내용은 `main`과 `gh-pages` 두 곳에 모두 올려야 사이트에 반영됩니다.
 
 ```
 git add -A
@@ -50,13 +67,9 @@ git push origin main
 git push origin main:gh-pages
 ```
 
-두 번째 줄이 사이트에 실제로 반영되는 단계이고, 반영까지 보통 30초~1분 걸립니다.
-
-> Settings → Pages → Source를 **Deploy from a branch → `main` / (root)** 로 바꾸면
-> `main`에 push하는 것만으로 배포됩니다. 바꿔 두시면 위 두 줄 명령이 한 줄로 줄어듭니다.
+반영까지 보통 30초~1분 걸립니다.
 
 ## 검색 노출
 
-- 네이버 서치어드바이저(https://searchadvisor.naver.com)와 구글 서치콘솔(https://search.google.com/search-console)에
-  `https://ltender-art.github.io/test_landing-one/` 주소를 등록하고 `sitemap.xml`을 제출하면 색인 생성이 빨라집니다.
-- 사이트 구조화 데이터(`RealEstateAgent`, `FAQPage`)를 고치면 구글 리치 결과 테스트에서 확인할 수 있습니다.
+- 네이버 서치어드바이저, 구글 서치콘솔에 `https://ltender-art.github.io/test_landing-one/` 등록 후 `sitemap.xml` 제출
+- 구조화 데이터(`RealEstateAgent`, `FAQPage`)를 고치면 구글 리치 결과 테스트에서 확인
