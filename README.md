@@ -38,4 +38,25 @@ GitHub Pages로 배포되며, 빌드 과정 없이 `index.html` 한 파일로 �
 
 ## 배포 방법
 
-`main` 브랜치에 push하면 GitHub Pages가 자동으로 다시 배포합니다(보통 1분 이내).
+GitHub Pages 배포 소스는 현재 **`gh-pages` 브랜치**로 설정되어 있습니다.
+(저장소 Settings → Pages에서 확인할 수 있습니다.)
+
+그래서 수정한 내용은 `main`과 `gh-pages` **두 곳에 모두** 올려야 사이트에 반영됩니다.
+
+```
+git add -A
+git commit -m "매물 업데이트"
+git push origin main
+git push origin main:gh-pages
+```
+
+두 번째 줄이 사이트에 실제로 반영되는 단계이고, 반영까지 보통 30초~1분 걸립니다.
+
+> Settings → Pages → Source를 **Deploy from a branch → `main` / (root)** 로 바꾸면
+> `main`에 push하는 것만으로 배포됩니다. 바꿔 두시면 위 두 줄 명령이 한 줄로 줄어듭니다.
+
+## 검색 노출
+
+- 네이버 서치어드바이저(https://searchadvisor.naver.com)와 구글 서치콘솔(https://search.google.com/search-console)에
+  `https://ltender-art.github.io/test_landing-one/` 주소를 등록하고 `sitemap.xml`을 제출하면 색인 생성이 빨라집니다.
+- 사이트 구조화 데이터(`RealEstateAgent`, `FAQPage`)를 고치면 구글 리치 결과 테스트에서 확인할 수 있습니다.
