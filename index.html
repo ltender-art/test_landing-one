@@ -211,7 +211,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* ---------- 카테고리 아이콘 바 ---------- */
-.catbar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding-bottom:8px}
+.catbar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:900px;margin:0 auto;padding-bottom:8px}
 .cat{
   display:flex;flex-direction:column;align-items:center;gap:10px;
   padding:12px 6px;border-radius:16px;font-size:13px;font-weight:600;
@@ -302,7 +302,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .records-head span{font-size:12.5px;color:var(--muted)}
 .records-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .record{border-radius:14px;overflow:hidden;background:#fff}
-.record img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.record img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .record figcaption{padding:10px 14px 12px;font-size:12.5px;color:var(--muted)}
 .record figcaption b{display:block;color:var(--ink);font-size:13.5px;font-weight:600;margin-bottom:2px}
 @media (max-width:720px){
@@ -600,7 +600,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </div>
       <div class="records-grid">
         <figure class="record">
-          <img src="assets/seongsa-exterior.jpg" width="1280" height="800" alt="성사동 단독 통건물 외관 — 높은 층고와 도로 접면" loading="lazy">
+          <img src="assets/seongsa-exterior-wide.jpg" width="1280" height="800" alt="성사동 단독 통건물 외관 근경 — 높은 층고와 커튼월 창" loading="lazy">
           <figcaption><b>외관</b>주요 도로 접면 · 높은 층고</figcaption>
         </figure>
         <figure class="record">

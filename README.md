@@ -24,7 +24,7 @@ GitHub Pages로 배포되며, 빌드 과정 없이 `index.html` 한 파일로 �
 
 | 파일 | 성격 |
 | --- | --- |
-| `seongsa-exterior.jpg` / `seongsa-parking.jpg` / `seongsa-deck.jpg` | **성사동 매물 실제 사진** (블로그 이미지에서 글자·주소 표기를 제외한 사진 영역만 잘라 사용) |
+| `seongsa-exterior.jpg` / `seongsa-exterior-wide.jpg` / `seongsa-parking.jpg` / `seongsa-deck.jpg` | **성사동 매물 실제 사진** (블로그 이미지에서 글자·주소 표기를 제외한 사진 영역만 잘라 사용) |
 | `card-conversion.jpg`, `card-factory.jpg`, `card-factopia.jpg` | **임시 이미지** — 페이지에 `※ 임시 이미지 (실제 사진 교체 예정)` 캡션이 붙어 있음 |
 | `profile-kim.jpg` | **임시 프로필 이미지** — 실제 사진으로 교체 필요 |
 
