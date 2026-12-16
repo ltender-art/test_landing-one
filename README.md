@@ -26,7 +26,8 @@ GitHub Pages로 배포되며, 빌드 과정 없이 `index.html` 한 파일로 �
 | --- | --- |
 | `seongsa-exterior.jpg` / `seongsa-exterior-wide.jpg` / `seongsa-parking.jpg` / `seongsa-deck.jpg` | **성사동 매물 실제 사진** (블로그 이미지에서 글자·주소 표기를 제외한 사진 영역만 잘라 사용) |
 | `card-conversion.jpg`, `card-factory.jpg`, `card-factopia.jpg` | **임시 이미지** — 페이지에 `※ 임시 이미지 (실제 사진 교체 예정)` 캡션이 붙어 있음 |
-| `profile-kim.jpg` | **임시 프로필 이미지** — 실제 사진으로 교체 필요 |
+
+**대표 인물 사진은 넣지 않았습니다.** AI로 만든 인물 사진이 실제 대표 사진처럼 보이던 문제를 없애고, 히어로 카드를 이름·직함·등록번호로 보여 주는 명함형으로 바꿨습니다. 실제 사진이 준비되면 `assets/profile-kim.jpg`로 올리고 `index.html`의 주석 처리된 `sp-photo` 이미지를 풀면 그대로 적용됩니다(원형 52px로 잘림).
 
 > 임시 이미지 원본(PNG)은 저장소 밖 `promo/홈페이지-임시이미지-원본/`에 있습니다.
 
@@ -35,8 +36,8 @@ GitHub Pages로 배포되며, 빌드 과정 없이 `index.html` 한 파일로 �
 1. **매물 바꾸기** — `<!-- 카드 1 -->` ~ `<!-- 카드 4 -->` 블록 (`card-title`, `card-price`, `card-specs`, 블로그 링크)
 2. **전화번호** — `010-6490-6053`, `02-3158-3303` 문자열 전체 바꾸기
 3. **브리핑 글** — `#briefing` 섹션의 `post` 항목 (제목·날짜·요약·블로그 주소)
-4. **실제 사진 교체** — `assets/`에 같은 파일명으로 덮어쓰면 캡션을 지울 수 있습니다.
-   임시 이미지를 실제 사진으로 바꿀 때는 `media-note` 문단과 `sp-note` 문단을 삭제하세요.
+4. **대표 사진 넣기** — `assets/profile-kim.jpg`로 사진을 올리고 `index.html` 히어로 카드의 `sp-photo` 주석을 풀면 됩니다. 그때는 명함형 이니셜 뱃지 `sp-monogram`을 지웁니다.
+5. **모바일 구분선·테두리** — `index.html` CSS 맨 끝 `모바일(≤768px) 구분·테두리 강화` 블록 한 곳에서 카드 테두리·섹션 구분선·표 행 선을 모두 조절합니다(PC 화면에는 적용되지 않음).
 
 ## 표기 원칙 (꼭 지킬 것)
 

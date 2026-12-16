@@ -112,6 +112,7 @@
   --muted:#6e6e73;
   --line:#d2d2d7;
   --soft:#e8e8ed;
+  --hair:#e3e3e6;
   --blue:#0071e3;
   --blue-ink:#0066cc;
   --radius:18px;
@@ -180,17 +181,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-facts li{display:flex;gap:6px;align-items:baseline}
 .hero-facts b{font-weight:600;color:#424245}
 
-/* 스페셜리스트 카드 */
+/* 스페셜리스트 카드 · 명함형 (인물 사진 자리 없이 이름·직함·등록번호로) */
 .specialist{
-  background:var(--card);border-radius:22px;padding:24px;
+  background:var(--card);border-radius:22px;padding:26px 26px 24px;
   box-shadow:0 20px 50px -30px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.04);
 }
-.sp-top{display:flex;align-items:center;gap:16px}
-.sp-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;background:var(--soft)}
-.sp-role{font-size:12px;color:var(--muted);letter-spacing:0;margin-bottom:3px}
-.sp-name{font-size:19px;font-weight:700;letter-spacing:-0.03em}
-.sp-note{font-size:11px;color:var(--muted);margin-top:9px;letter-spacing:0}
-.sp-copy{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.6}
+.sp-top{display:flex;align-items:center;gap:14px}
+.sp-monogram{
+  width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--ink);color:#fff;font-size:19px;font-weight:700;letter-spacing:0;
+}
+/* 실제 대표 사진이 들어올 자리 — 지금은 쓰지 않고, 사진 파일을 올린 뒤 HTML 주석을 풀면 그대로 적용됩니다 */
+.sp-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:var(--soft);border:1px solid var(--soft)}
+.sp-role{font-size:12px;color:var(--muted);letter-spacing:0;margin-bottom:2px}
+.sp-name{font-size:21px;font-weight:700;letter-spacing:-0.03em;line-height:1.2}
+.sp-reg{margin-top:14px;padding-top:12px;border-top:1px solid var(--soft);font-size:12px;color:var(--muted);letter-spacing:0;line-height:1.5}
+.sp-copy{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.6}
 .sp-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
@@ -355,6 +361,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,44px);
   align-items:center;margin-top:0;
 }
+#contact{padding-top:0}
 .contact h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-0.045em}
 .contact p{margin-top:12px;font-size:15px;color:var(--muted);line-height:1.7}
 .contact-lines{margin-top:24px;display:grid;gap:10px}
@@ -398,6 +405,65 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   body{padding-bottom:82px}
   .foot{padding-bottom:24px}
 }
+
+/* ===================== 모바일(≤768px) 구분·테두리 강화 =====================
+   흰 카드가 흰 배경에 묻히지 않도록 1px 실선을 주고,
+   섹션 경계·표 행·사진 캡션에도 같은 톤의 얇은 선을 넣습니다.
+   PC(769px 이상) 화면은 건드리지 않습니다. */
+@media (max-width:768px){
+  /* 히어로: 첫 화면에 이름과 버튼까지 들어오도록 압축 */
+  .hero{padding-top:26px;padding-bottom:28px}
+  .hero-grid{gap:22px}
+  .hero-title{font-size:clamp(30px,8.4vw,38px)}
+  .hero-sub{margin-top:10px;font-size:15.5px;line-height:1.45}
+  .hero-facts{display:none} /* 등록번호는 명함 카드에, 사무소 주소는 푸터에 그대로 있습니다 */
+  .specialist{padding:18px 18px 16px;border-radius:20px;border:1px solid var(--hair)}
+  .sp-top{gap:12px}
+  .sp-monogram{width:46px;height:46px;font-size:17px}
+  .sp-name{font-size:19px}
+  .sp-reg{margin-top:12px;padding-top:10px;font-size:11.5px}
+  .sp-copy{margin-top:10px;font-size:13.5px;line-height:1.55}
+  .sp-actions{margin-top:14px}
+  .sp-actions .btn{padding:11px 12px;font-size:14.5px}
+
+  /* 섹션 경계선 */
+  .catbar{border-top:1px solid var(--hair);padding-top:14px}
+  .sec{border-top:1px solid var(--hair)}
+  #contact{padding-top:20px}
+  .sec-title{padding-top:2px}
+
+  /* 매물 레일: 카드마다 테두리 + 다음 카드가 살짝 보이게 */
+  .rail{grid-auto-columns:clamp(252px,80vw,320px);gap:14px;margin-top:20px;padding-bottom:20px}
+  .card{border:1px solid var(--hair);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+  .card:hover{transform:none;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+  .card-media{border-bottom:1px solid var(--hair)}
+
+  /* 현장 기록: 사진마다 테두리 + 캡션 구분선 */
+  .records-grid{gap:16px}
+  .record{border:1px solid var(--hair)}
+  .record figcaption{border-top:1px solid var(--hair);background:#fff}
+
+  /* 신뢰·브리핑·상담 카드 */
+  .trust{background:#fff;border:1px solid var(--hair)}
+  .trust-ico{background:var(--bg);border:1px solid var(--soft)}
+  .post{border:1px solid var(--hair);box-shadow:none}
+  .post:hover{transform:none;box-shadow:none}
+  .summary{border:1px solid var(--hair)}
+  .contact{border:1px solid var(--hair)}
+  .cline{background:#fff;border:1px solid var(--hair)}
+
+  /* AI 검색용 요약표: 항목마다 행 구분선 */
+  .summary dl{grid-template-columns:1fr;gap:0}
+  .summary dt{padding-top:9px;border-top:1px solid var(--hair);font-size:11.5px}
+  .summary dd{padding-bottom:9px;font-size:13.5px}
+  .summary dt:first-of-type{border-top:0;padding-top:0}
+  .summary dt:first-of-type + dd{padding-top:2px}
+
+  /* 푸터 법정 표기: 한 줄씩 표처럼 */
+  .legal dl{display:grid;grid-template-columns:minmax(84px,auto) 1fr;column-gap:12px;row-gap:0}
+  .legal dt,.legal dd{padding:7px 0;border-top:1px solid var(--hair);align-self:stretch}
+  .legal dl + dl{margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -432,16 +498,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </ul>
     </div>
 
-    <aside class="specialist" aria-label="대표 스페셜리스트 상담">
+    <aside class="specialist" aria-label="대표 소개">
       <div class="sp-top">
-        <img class="sp-photo" src="assets/profile-kim.jpg" width="76" height="76" alt="김성운 대표 프로필 (임시 이미지)" loading="eager">
+        <!-- 실제 대표 사진이 준비되면, 사진을 assets/profile-kim.jpg 로 올리고 아래 주석을 풀면 그대로 적용됩니다.
+        <img class="sp-photo" src="assets/profile-kim.jpg" width="52" height="52" alt="김성운 대표" loading="eager">
+        -->
+        <span class="sp-monogram" aria-hidden="true">김</span>
         <div>
-          <p class="sp-role">현장 뛰는 콕소장</p>
-          <p class="sp-name">김성운 대표 · 공인중개사</p>
+          <p class="sp-role">대표 공인중개사</p>
+          <p class="sp-name">김성운</p>
         </div>
       </div>
-      <p class="sp-note">※ 임시 이미지 (실제 사진 교체 예정)</p>
-      <p class="sp-copy">중개사에게 직접 물어보기 — 상가·통건물, 공장·창고, 이축권·토지, 분양전환까지 현장에서 확인한 조건으로 답해 드립니다.</p>
+      <p class="sp-reg">중개사무소 개설등록 제41281-2025-00106호</p>
+      <p class="sp-copy">상가·통건물, 공장·창고, 이축권·토지, 분양전환까지 현장에서 확인한 조건으로 답해 드립니다.</p>
       <div class="sp-actions">
         <a class="btn btn--blue" href="tel:010-6490-6053">전화 상담</a>
         <a class="btn btn--line" href="sms:010-6490-6053">문자 문의</a>
@@ -713,7 +782,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 
 <!-- ===================== 상담 ===================== -->
-<section class="sec" id="contact" style="padding-top:0">
+<section class="sec" id="contact">
   <div class="wrap">
     <div class="contact">
       <div>
@@ -745,7 +814,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <span class="foot-mark" aria-hidden="true">향</span>
         <span>
           <b>향동원부동산중개</b>
-          <span>현장 뛰는 콕소장</span>
+          <span>공인중개사 김성운</span>
         </span>
       </div>
       <nav class="foot-links" aria-label="바로가기">
