@@ -109,12 +109,18 @@
   --bg:#f5f5f7;
   --card:#ffffff;
   --ink:#1d1d1f;
-  --muted:#6e6e73;
+  --muted:#3a3a3c;      /* 보조 본문·설명: 읽히도록 진하게 (#6e6e73 → #3a3a3c) */
+  --muted-2:#48484a;    /* 작은 캡션·라벨 */
   --line:#d2d2d7;
   --soft:#e8e8ed;
   --hair:#e3e3e6;
+  --pill:#ebebef;       /* 태그 알약 배경 */
   --blue:#0071e3;
   --blue-ink:#0066cc;
+  /* 카테고리 아이콘 6개 전용 색 — 애플 스토어 "스토어" 와인/버건디 */
+  --store:#7D1230;
+  --store-soft:#fdf2f5;
+  --store-line:#f3d5de;
   --radius:18px;
   --wrap:1120px;
 }
@@ -179,7 +185,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .hero-facts{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
 .hero-facts li{display:flex;gap:6px;align-items:baseline}
-.hero-facts b{font-weight:600;color:#424245}
+.hero-facts b{font-weight:600;color:var(--ink)}
 
 /* 스페셜리스트 카드 · 명함형 (인물 사진 자리 없이 이름·직함·등록번호로) */
 .specialist{
@@ -225,10 +231,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .cat:hover{background:rgba(255,255,255,.9);box-shadow:0 8px 24px -16px rgba(0,0,0,.5)}
 .cat-ico{
-  width:48px;height:48px;border-radius:50%;background:#fff;color:var(--blue);
-  display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.1);
+  width:48px;height:48px;border-radius:50%;background:#fff;color:var(--store);
+  border:1px solid var(--store-line);
+  display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08);
+  transition:background .2s,border-color .2s,box-shadow .2s;
 }
 .cat-ico svg{width:24px;height:24px}
+.cat:hover .cat-ico{background:var(--store-soft);border-color:var(--store);box-shadow:0 6px 16px -10px rgba(125,18,48,.6)}
+.cat:hover span:last-child{color:var(--store)}
 @media (max-width:860px){
   .catbar{
     display:flex;overflow-x:auto;gap:4px;padding-bottom:14px;
@@ -285,7 +295,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   position:absolute;left:0;right:0;bottom:0;
   background:rgba(255,255,255,.9);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  color:#5b5b60;font-size:11px;letter-spacing:0;
+  color:var(--muted-2);font-size:11.5px;letter-spacing:0;
   padding:6px 12px;text-align:right;
 }
 .card-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;gap:12px}
@@ -293,9 +303,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card-title{font-size:20px;letter-spacing:-0.035em;line-height:1.34}
 .card-lead{font-size:14px;color:var(--muted);line-height:1.6}
 .card-price{font-size:15px;font-weight:700;letter-spacing:-0.02em}
-.card-specs{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:#424245}
-.card-specs li{background:#f5f5f7;border-radius:8px;padding:4px 9px}
-.card-alert{font-size:12.5px;color:#8a5a00;background:#fff6e5;border-radius:10px;padding:8px 10px;line-height:1.5}
+.card-specs{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--ink)}
+.card-specs li{background:var(--pill);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink);font-weight:500}
+.card-alert{font-size:12.5px;color:#6b4400;background:#fff6e5;border:1px solid #f2dfb8;border-radius:10px;padding:8px 10px;line-height:1.5;font-weight:500}
 .card-actions{margin-top:auto;display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600;padding-top:4px}
 .card-actions a{color:var(--blue-ink)}
 .card-actions a:hover{text-decoration:underline}
@@ -329,20 +339,81 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:960px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.trust-grid{grid-template-columns:1fr}}
 
-/* ---------- 브리핑 ---------- */
-.posts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
-.post{
-  background:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;
-  transition:transform .25s,box-shadow .25s;box-shadow:0 2px 10px rgba(0,0,0,.04);
+/* ---------- 브리핑 · 뉴스 게시판 ---------- */
+.board{margin-top:34px}
+.board + .board{margin-top:40px}
+.board-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}
+.board-head h3{font-size:19px;letter-spacing:-0.035em}
+.board-head p{font-size:13px;color:var(--muted-2)}
+.board-list{
+  background:#fff;border-radius:18px;border:1px solid var(--hair);overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
 }
-.post:hover{transform:translateY(-3px);box-shadow:0 24px 44px -26px rgba(0,0,0,.4)}
-.post-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.post-tag{background:#eef4fd;color:var(--blue-ink);border-radius:980px;padding:3px 10px;font-weight:600}
-.post h3{font-size:17.5px;letter-spacing:-0.035em;line-height:1.4}
-.post p{font-size:14px;color:var(--muted);line-height:1.65}
-.post-go{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--blue-ink)}
-.post:hover .post-go{text-decoration:underline}
-@media (max-width:760px){.posts{grid-template-columns:1fr}}
+.row{
+  display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;
+  padding:16px 20px;border-top:1px solid var(--hair);transition:background .18s;
+}
+.board-list > .row:first-child{border-top:0}
+button.row{font:inherit;color:inherit}
+a.row:hover,button.row:hover{background:#f6f6f8}
+a.row:hover .row-title,button.row:hover .row-title{color:var(--store)}
+.row-date{
+  flex:none;width:82px;padding-top:2px;
+  font-size:13px;font-weight:700;letter-spacing:-0.01em;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.row-badge{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  min-width:52px;padding:4px 10px;margin-top:1px;
+  background:var(--pill);border:1px solid var(--line);border-radius:8px;
+  font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;white-space:nowrap;
+}
+.row-body{flex:1;min-width:0}
+.row-title{display:block;font-size:16px;font-weight:600;letter-spacing:-0.03em;line-height:1.45;color:var(--ink);transition:color .18s}
+.row-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:5px;font-size:12.5px;color:var(--muted-2)}
+.row-meta .src{font-weight:600;color:var(--muted)}
+.row-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{
+  display:inline-block;font-size:12px;font-weight:600;letter-spacing:-0.01em;
+  color:var(--ink);background:var(--pill);border:1px solid var(--line);
+  border-radius:980px;padding:3px 10px;
+}
+.row-go{flex:none;align-self:center;font-size:13px;font-weight:600;color:var(--blue-ink);white-space:nowrap}
+@media (max-width:760px){
+  .row{flex-wrap:wrap;gap:8px 10px;padding:15px 16px}
+  .row-date{width:auto;padding-top:0;font-size:12.5px}
+  .row-badge{margin-top:0}
+  .row-body{flex:1 1 100%;order:3}
+  .row-go{order:2;margin-left:auto;align-self:flex-start;font-size:12.5px}
+}
+
+/* 모달(라이트박스) — 주간 브리핑 인포그래픽 전체 보기 */
+.lb{display:none;position:fixed;inset:0;z-index:120;background:rgba(20,20,22,.9)}
+.lb.is-open{display:block}
+.lb-scroll{position:absolute;inset:0;overflow:auto;padding:0 18px 40px;-webkit-overflow-scrolling:touch}
+.lb-panel{max-width:640px;margin:0 auto}
+.lb-bar{
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 0;background:rgba(20,20,22,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.lb-title{font-size:14px;font-weight:600;color:#fff;letter-spacing:-0.02em;line-height:1.4}
+.lb-actions{display:flex;align-items:center;gap:8px;flex:none}
+.lb-open{font-size:12.5px;font-weight:600;color:#fff;opacity:.85;text-decoration:underline;white-space:nowrap}
+.lb-open:hover{opacity:1}
+.lb-close{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:980px;
+  background:#fff;color:var(--ink);font-size:13px;font-weight:700;
+}
+.lb-close:hover{background:#f0f0f2}
+.lb-img{width:100%;height:auto;border-radius:12px;background:#fff;display:block}
+.lb-note{margin:10px 0 0;font-size:12.5px;color:#d8d8dc;text-align:center}
+@media (max-width:560px){
+  .lb-scroll{padding:0 12px 28px}
+  .lb-title{font-size:12.5px}
+  .lb-close{padding:7px 12px;font-size:12.5px}
+  .lb-open{display:none}
+}
 
 .summary{
   margin-top:20px;background:#fff;border-radius:18px;padding:clamp(22px,3vw,34px);
@@ -385,10 +456,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .legal{margin-top:24px;font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:0}
 .legal dl{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0}
 .legal dl + dl{margin-top:2px}
-.legal dt{color:#86868b}
+.legal dt{color:var(--muted-2)}
 .legal dd{margin:0}
 .legal-note{margin-top:14px;max-width:64em;line-height:1.8}
-.copyright{margin-top:16px;color:#86868b}
+.copyright{margin-top:16px;color:var(--muted-2)}
 
 /* ---------- 모바일 하단 고정바 ---------- */
 .mbar{display:none}
@@ -446,8 +517,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   /* 신뢰·브리핑·상담 카드 */
   .trust{background:#fff;border:1px solid var(--hair)}
   .trust-ico{background:var(--bg);border:1px solid var(--soft)}
-  .post{border:1px solid var(--hair);box-shadow:none}
-  .post:hover{transform:none;box-shadow:none}
+  .board-list{box-shadow:none}
   .summary{border:1px solid var(--hair)}
   .contact{border:1px solid var(--hair)}
   .cline{background:#fff;border:1px solid var(--hair)}
@@ -729,34 +799,204 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2 class="sec-title">읽고 판단할 수 있게, 근거를 함께 적습니다.</h2>
     <p class="sec-sub">네이버 블로그에 정리한 글을 그대로 연결합니다. 시세·청약·분양전환은 확인된 자료를 기준으로 씁니다.</p>
 
-    <div class="posts">
-      <a class="post" href="https://blog.naver.com/ltender/224363897787" target="_blank" rel="noopener">
-        <div class="post-meta"><span class="post-tag">브리핑</span><span>2026. 7. 31.</span></div>
-        <h3>창릉 본청약 성적표가 말해주는 것 — 향동 집값에 주는 3가지 신호</h3>
-        <p>고양창릉 S-3·S-4 블록 특별공급 경쟁률(S-4 67.8대 1, S-3 20.1대 1)과 7월 향동동 실거래 흐름을 함께 정리했습니다.</p>
-        <span class="post-go">블로그에서 읽기 ↗</span>
-      </a>
+    <!-- 그룹 A · 주간 부동산·경제 브리핑 (클로드 주간 리포트) -->
+    <div class="board" id="weekly-briefing">
+      <div class="board-head">
+        <h3>주간 부동산·경제 브리핑</h3>
+        <p>클로드 주간 리포트 · 제목을 누르면 인포그래픽 전체가 크게 열립니다</p>
+      </div>
+      <div class="board-list">
+        <button class="row" type="button"
+          data-img="assets/briefings/2026-12-w2.jpg"
+          data-title="12월 2주차 주간 부동산·경제 브리핑 (2026.12.14 발행)"
+          data-alt="12월 2주차 주간 부동산·경제 브리핑 인포그래픽 — 서울 아파트 주간 -0.05%, 코스피 5,064.32, 원/달러 1,327.7원, 기준금리 3.25%">
+          <span class="row-date">2026.12.14</span>
+          <span class="row-body">
+            <span class="row-title">12월 2주차 주간 부동산·경제 브리핑</span>
+            <span class="row-meta"><span class="src">수집 2026.12.07~12.13</span><span>3분 읽기 분량 인포그래픽 1장</span></span>
+            <span class="row-tags">
+              <span class="tag">서울 아파트 -0.05%</span>
+              <span class="tag">코스피 5,064</span>
+              <span class="tag">환율 1,327.7원</span>
+              <span class="tag">기준금리 3.25%</span>
+              <span class="tag">고위험 주담대</span>
+            </span>
+          </span>
+          <span class="row-go">크게 보기 ↗</span>
+        </button>
 
-      <a class="post" href="https://blog.naver.com/ltender/224092869944" target="_blank" rel="noopener">
-        <div class="post-meta"><span class="post-tag">분양전환</span><span>2025. 11. 30.</span></div>
-        <h3>향동 해링턴 &amp; 하우스디 분양전환 1~3부</h3>
-        <p>조기 분양전환 자격 조건(명의 유지·세대원 전원 무주택·실거주)부터 감정평가 분양가, 놓치기 쉬운 위험까지 3부로 나눠 정리했습니다.</p>
-        <span class="post-go">블로그에서 읽기 ↗</span>
-      </a>
+        <button class="row" type="button"
+          data-img="assets/briefings/2026-12-w1.jpg"
+          data-title="12월 1주차 주간 부동산·경제 브리핑 (2026.12.07 발행)"
+          data-alt="12월 1주차 주간 부동산·경제 브리핑 인포그래픽 — 서울 아파트 -0.01% 95주 만에 하락 전환, 코스피 5,241.55, 기준금리 3.25%">
+          <span class="row-date">2026.12.07</span>
+          <span class="row-body">
+            <span class="row-title">12월 1주차 주간 부동산·경제 브리핑</span>
+            <span class="row-meta"><span class="src">수집 2026.11.30~12.06</span><span>3분 읽기 분량 인포그래픽 1장</span></span>
+            <span class="row-tags">
+              <span class="tag">서울 아파트 -0.01%</span>
+              <span class="tag">95주 만에 하락 전환</span>
+              <span class="tag">코스피 5,241</span>
+              <span class="tag">가계대출 목표 초과</span>
+            </span>
+          </span>
+          <span class="row-go">크게 보기 ↗</span>
+        </button>
 
-      <a class="post" href="https://blog.naver.com/ltender/223096255968" target="_blank" rel="noopener">
-        <div class="post-meta"><span class="post-tag">지식산업센터</span><span>2023. 5. 8.</span></div>
-        <h3>안양 지식산업센터 진짜 원조, 유천팩토피아</h3>
-        <p>1993년 사용승인 후 30여 년간 안양의 랜드마크였던 아파트형 공장. 전용률 67%의 가성비, 트레일러 하역이 가능한 물류 동선, 재건축 추진 상황을 정리했습니다.</p>
-        <span class="post-go">블로그에서 읽기 ↗</span>
-      </a>
+        <button class="row" type="button"
+          data-img="assets/briefings/2026-11-w4.jpg"
+          data-title="11월 4주차 주간 부동산·경제 브리핑 (2026.11.30 발행)"
+          data-alt="11월 4주차 주간 부동산·경제 브리핑 인포그래픽 — 서울 아파트 +0.01% 94주 연속 상승, 코스피 4,915.68, 2027년 수도권 공공주택 5.6만호">
+          <span class="row-date">2026.11.30</span>
+          <span class="row-body">
+            <span class="row-title">11월 4주차 주간 부동산·경제 브리핑</span>
+            <span class="row-meta"><span class="src">수집 2026.11.23~11.29</span><span>3분 읽기 분량 인포그래픽 1장</span></span>
+            <span class="row-tags">
+              <span class="tag">서울 아파트 +0.01%</span>
+              <span class="tag">94주 연속 상승</span>
+              <span class="tag">코스피 4,915</span>
+              <span class="tag">2027 공공주택 5.6만호</span>
+            </span>
+          </span>
+          <span class="row-go">크게 보기 ↗</span>
+        </button>
 
-      <a class="post" href="https://blog.naver.com/ltender/224517126562" target="_blank" rel="noopener">
-        <div class="post-meta"><span class="post-tag">매물 리포트</span><span>2026. 12.</span></div>
-        <h3>고양 성사동 450평 단독 통건물 임대 — 창릉신도시 배후 대형 상가·전시장</h3>
-        <p>개발제한구역 담당자 확인까지 마친 현장 리포트. 업종 제한, 주차 20대 이상, 높은 층고와 야외 데크, 2024년 12월 준공 컨디션을 정리했습니다.</p>
-        <span class="post-go">블로그에서 읽기 ↗</span>
-      </a>
+        <button class="row" type="button"
+          data-img="assets/briefings/2026-11-w2.jpg"
+          data-title="11월 2주차 주간 부동산·경제 브리핑 · 안양시 포함 (2026.11.14 발행)"
+          data-alt="11월 2주차 주간 부동산·경제 브리핑 인포그래픽 — 서울 아파트 91주 연속 상승 0.07%, 코스피 5,375.36, 1기 신도시 정비 온도차">
+          <span class="row-date">2026.11.14</span>
+          <span class="row-body">
+            <span class="row-title">11월 2주차 주간 부동산·경제 브리핑 (안양시 포함)</span>
+            <span class="row-meta"><span class="src">수집 2026.11.07~11.13</span><span>3분 읽기 분량 인포그래픽 1장</span></span>
+            <span class="row-tags">
+              <span class="tag">서울 91주 연속 상승</span>
+              <span class="tag">1기 신도시 정비</span>
+              <span class="tag">코스피 5,375</span>
+              <span class="tag">안양시</span>
+            </span>
+          </span>
+          <span class="row-go">크게 보기 ↗</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 그룹 B · 오늘의 부동산 · 고양 · 안양 뉴스
+         자동 갱신은 아래 두 마커 사이만 바꾸면 됩니다.
+         한 행 형식:
+         <a class="row" href="원문 URL" target="_blank" rel="noopener">
+           <span class="row-badge">분류</span>
+           <span class="row-body"><span class="row-title">기사 제목</span>
+             <span class="row-meta"><span class="src">언론사</span><span>2026.12.15</span></span></span>
+           <span class="row-go">원문 ↗</span>
+         </a> -->
+    <div class="board" id="today-news">
+      <div class="board-head">
+        <h3>오늘의 부동산 · 고양 · 안양 뉴스</h3>
+        <p>2026년 12월 14~16일 보도 · 제목을 누르면 원문이 새 탭에서 열립니다</p>
+      </div>
+      <div class="board-list">
+        <!-- DAILY_NEWS_START -->
+        <a class="row" href="https://www.yna.co.kr/view/AKR20261215123951003" target="_blank" rel="noopener">
+          <span class="row-badge">부동산</span>
+          <span class="row-body">
+            <span class="row-title">서울 아파트 매매가격 11월까지 9.16%↑…작년 연간수준 넘어(종합)</span>
+            <span class="row-meta"><span class="src">연합뉴스</span><span>2026.12.15</span></span>
+          </span>
+          <span class="row-go">원문 ↗</span>
+        </a>
+        <a class="row" href="https://www.mk.co.kr/news/economy/12234694" target="_blank" rel="noopener">
+          <span class="row-badge">경기</span>
+          <span class="row-body">
+            <span class="row-title">분당·과천 아파트값 하락 전환…강남발 조정 경기 확산</span>
+            <span class="row-meta"><span class="src">매일경제</span><span>2026.12.15</span></span>
+          </span>
+          <span class="row-go">원문 ↗</span>
+        </a>
+        <a class="row" href="https://www.kyeonggi.com/article/20261214580048" target="_blank" rel="noopener">
+          <span class="row-badge">정책</span>
+          <span class="row-body">
+            <span class="row-title">토허제 묶여도 집값 강세…경기 12곳 토허구역 연장 무게</span>
+            <span class="row-meta"><span class="src">경기일보</span><span>2026.12.14</span></span>
+          </span>
+          <span class="row-go">원문 ↗</span>
+        </a>
+        <a class="row" href="https://www.kyeongin.com/article/1776756" target="_blank" rel="noopener">
+          <span class="row-badge">고양</span>
+          <span class="row-body">
+            <span class="row-title">최대 99년 임대… 라이브네이션, 고양에 2만석 아레나 짓는다</span>
+            <span class="row-meta"><span class="src">경인일보</span><span>2026.12.15</span></span>
+          </span>
+          <span class="row-go">원문 ↗</span>
+        </a>
+        <a class="row" href="https://www.kyeongin.com/article/1776758" target="_blank" rel="noopener">
+          <span class="row-badge">창릉</span>
+          <span class="row-body">
+            <span class="row-title">“수달·흰수마자 사는 창릉천에 레미콘 공장이 웬 말”</span>
+            <span class="row-meta"><span class="src">경인일보</span><span>2026.12.15</span></span>
+          </span>
+          <span class="row-go">원문 ↗</span>
+        </a>
+        <a class="row" href="https://www.edaily.co.kr/News/Read?newsId=04441126645678848" target="_blank" rel="noopener">
+          <span class="row-badge">안양</span>
+          <span class="row-body">
+            <span class="row-title">승부사 최대호의 마지막 도전, 막 오른 안양시청사 기업 유치전</span>
+            <span class="row-meta"><span class="src">이데일리</span><span>2026.12.15</span></span>
+          </span>
+          <span class="row-go">원문 ↗</span>
+        </a>
+        <a class="row" href="https://www.kyeonggi.com/article/20261215580416" target="_blank" rel="noopener">
+          <span class="row-badge">안양</span>
+          <span class="row-body">
+            <span class="row-title">안양만안경찰서, 민·경 합동 ‘다함께 찰찰찰 핫스팟(HOT SPOT) 순찰’ 전개</span>
+            <span class="row-meta"><span class="src">경기일보</span><span>2026.12.15</span></span>
+          </span>
+          <span class="row-go">원문 ↗</span>
+        </a>
+        <!-- DAILY_NEWS_END -->
+      </div>
+    </div>
+
+    <!-- 그룹 C · 향동원 현장 블로그 칼럼 -->
+    <div class="board" id="blog-column">
+      <div class="board-head">
+        <h3>향동원 현장 블로그 칼럼</h3>
+        <p>네이버 블로그에 정리한 글을 그대로 연결합니다</p>
+      </div>
+      <div class="board-list">
+        <a class="row" href="https://blog.naver.com/ltender/224363897787" target="_blank" rel="noopener">
+          <span class="row-badge">브리핑</span>
+          <span class="row-body">
+            <span class="row-title">창릉 본청약 성적표가 말해주는 것 — 향동 집값에 주는 3가지 신호</span>
+            <span class="row-meta"><span class="src">네이버 블로그</span><span>2026. 7. 31.</span></span>
+          </span>
+          <span class="row-go">블로그 ↗</span>
+        </a>
+        <a class="row" href="https://blog.naver.com/ltender/224092869944" target="_blank" rel="noopener">
+          <span class="row-badge">분양전환</span>
+          <span class="row-body">
+            <span class="row-title">향동 해링턴 &amp; 하우스디 분양전환 1~3부</span>
+            <span class="row-meta"><span class="src">네이버 블로그</span><span>2025. 11. 30.</span></span>
+          </span>
+          <span class="row-go">블로그 ↗</span>
+        </a>
+        <a class="row" href="https://blog.naver.com/ltender/223096255968" target="_blank" rel="noopener">
+          <span class="row-badge">지식산업센터</span>
+          <span class="row-body">
+            <span class="row-title">안양 지식산업센터 진짜 원조, 유천팩토피아</span>
+            <span class="row-meta"><span class="src">네이버 블로그</span><span>2023. 5. 8.</span></span>
+          </span>
+          <span class="row-go">블로그 ↗</span>
+        </a>
+        <a class="row" href="https://blog.naver.com/ltender/224517126562" target="_blank" rel="noopener">
+          <span class="row-badge">매물 리포트</span>
+          <span class="row-body">
+            <span class="row-title">고양 성사동 450평 단독 통건물 임대 — 창릉신도시 배후 대형 상가·전시장</span>
+            <span class="row-meta"><span class="src">네이버 블로그</span><span>2026. 12.</span></span>
+          </span>
+          <span class="row-go">블로그 ↗</span>
+        </a>
+      </div>
     </div>
 
     <div class="summary" aria-label="AI 검색용 요약">
@@ -856,6 +1096,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <a class="btn btn--line" href="sms:010-6490-6053">문자 문의</a>
 </nav>
 
+<!-- 주간 브리핑 라이트박스(모달) -->
+<div class="lb" id="briefing-lightbox" aria-hidden="true">
+  <div class="lb-scroll" id="lb-scroll">
+    <div class="lb-panel" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="lb-bar">
+        <p class="lb-title" id="lb-title">주간 부동산·경제 브리핑</p>
+        <div class="lb-actions">
+          <a class="lb-open" id="lb-open" href="#" target="_blank" rel="noopener">원본 크기로 열기</a>
+          <button class="lb-close" id="lb-close" type="button">닫기</button>
+        </div>
+      </div>
+      <img class="lb-img" id="lb-img" src="" alt="" width="401" height="2048">
+      <p class="lb-note">위아래로 스크롤해 인포그래픽 전체를 보실 수 있습니다.</p>
+    </div>
+  </div>
+</div>
+
 <!-- FAQ 구조화 데이터 -->
 <script type="application/ld+json">
 {
@@ -920,6 +1177,61 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   rail.addEventListener('scroll', sync, { passive: true });
   window.addEventListener('resize', sync);
   sync();
+})();
+</script>
+<script>
+(function(){
+  var rows = document.querySelectorAll('button.row[data-img]');
+  var lb = document.getElementById('briefing-lightbox');
+  if(!rows.length || !lb) return;
+  var img = document.getElementById('lb-img');
+  var title = document.getElementById('lb-title');
+  var openLink = document.getElementById('lb-open');
+  var closeBtn = document.getElementById('lb-close');
+  var scroller = document.getElementById('lb-scroll');
+  var lastFocus = null;
+
+  function open(row){
+    lastFocus = row;
+    var src = row.getAttribute('data-img');
+    img.src = src;
+    img.alt = row.getAttribute('data-alt') || '';
+    title.textContent = row.getAttribute('data-title') || '주간 부동산·경제 브리핑';
+    openLink.href = src;
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    scroller.scrollTop = 0;
+    closeBtn.focus();
+  }
+  function close(){
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    img.removeAttribute('src');
+    if(lastFocus) lastFocus.focus();
+  }
+  rows.forEach(function(row){
+    row.addEventListener('click', function(){ open(row); });
+  });
+  closeBtn.addEventListener('click', close);
+  lb.addEventListener('click', function(e){
+    if(e.target === lb || e.target === scroller) close();
+  });
+  img.addEventListener('click', function(){
+    if(img.src) window.open(img.src, '_blank', 'noopener');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && lb.classList.contains('is-open')) close();
+  });
+  lb.addEventListener('keydown', function(e){
+    if(e.key !== 'Tab') return;
+    var f = lb.querySelectorAll('a[href],button');
+    if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
 })();
 </script>
 </body>

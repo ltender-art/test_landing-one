@@ -2,6 +2,7 @@
 
 고양시 덕양구 향동동에서 운영하는 공인중개사 사무소 **향동원부동산중개**의 공식 홈페이지입니다.
 Apple Store KR(`apple.com/kr/store`) 스타일의 밝은 톤(`#f5f5f7` 배경 · 흰 카드 · `#0071e3` 포인트)으로 구성했습니다.
+카테고리 아이콘 6개만 애플 스토어 `스토어` 의 딥 버건디(`#7D1230`)를 씁니다.
 GitHub Pages로 배포되며, 빌드 과정 없이 `index.html` 한 파일로 동작합니다.
 
 - 배포 주소: https://ltender-art.github.io/test_landing-one/
@@ -26,6 +27,7 @@ GitHub Pages로 배포되며, 빌드 과정 없이 `index.html` 한 파일로 �
 | --- | --- |
 | `seongsa-exterior.jpg` / `seongsa-exterior-wide.jpg` / `seongsa-parking.jpg` / `seongsa-deck.jpg` | **성사동 매물 실제 사진** (블로그 이미지에서 글자·주소 표기를 제외한 사진 영역만 잘라 사용) |
 | `card-conversion.jpg`, `card-factory.jpg`, `card-factopia.jpg` | **임시 이미지** — 페이지에 `※ 임시 이미지 (실제 사진 교체 예정)` 캡션이 붙어 있음 |
+| `briefings/2026-12-w2.jpg` `2026-12-w1.jpg` `2026-11-w4.jpg` `2026-11-w2.jpg` | **주간 부동산·경제 브리핑 인포그래픽** — 게시판 행을 누르면 라이트박스로 전체 이미지가 열림 |
 
 **대표 인물 사진은 넣지 않았습니다.** AI로 만든 인물 사진이 실제 대표 사진처럼 보이던 문제를 없애고, 히어로 카드를 이름·직함·등록번호로 보여 주는 명함형으로 바꿨습니다. 실제 사진이 준비되면 `assets/profile-kim.jpg`로 올리고 `index.html`의 주석 처리된 `sp-photo` 이미지를 풀면 그대로 적용됩니다(원형 52px로 잘림).
 
@@ -35,7 +37,10 @@ GitHub Pages로 배포되며, 빌드 과정 없이 `index.html` 한 파일로 �
 
 1. **매물 바꾸기** — `<!-- 카드 1 -->` ~ `<!-- 카드 4 -->` 블록 (`card-title`, `card-price`, `card-specs`, 블로그 링크)
 2. **전화번호** — `010-6490-6053`, `02-3158-3303` 문자열 전체 바꾸기
-3. **브리핑 글** — `#briefing` 섹션의 `post` 항목 (제목·날짜·요약·블로그 주소)
+3. **브리핑·뉴스 게시판** — `#briefing` 섹션의 세 보드
+   - 그룹 A `#weekly-briefing`: 주간 브리핑 행(`data-img` 경로·제목·키워드)
+   - 그룹 B `#today-news`: `<!-- DAILY_NEWS_START -->` ~ `<!-- DAILY_NEWS_END -->` 사이만 고치면 매일 자동 갱신 가능
+   - 그룹 C `#blog-column`: 네이버 블로그 칼럼 링크
 4. **대표 사진 넣기** — `assets/profile-kim.jpg`로 사진을 올리고 `index.html` 히어로 카드의 `sp-photo` 주석을 풀면 됩니다. 그때는 명함형 이니셜 뱃지 `sp-monogram`을 지웁니다.
 5. **모바일 구분선·테두리** — `index.html` CSS 맨 끝 `모바일(≤768px) 구분·테두리 강화` 블록 한 곳에서 카드 테두리·섹션 구분선·표 행 선을 모두 조절합니다(PC 화면에는 적용되지 않음).
 
